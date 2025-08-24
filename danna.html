@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Carta Interactiva</title>
+  <style>
+    /* Fondo decorado con corazones animados */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffd6e0, #ffe6f0);
+      overflow-x: hidden;
+    }
+
+    /* Contenedor principal de la carta */
+    .carta {
+      max-width: 600px;
+      margin: 100px auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      animation: abrirCarta 2s ease forwards;
+      opacity: 0;
+    }
+
+    /* Animación inicial de "apertura" de la carta */
+    @keyframes abrirCarta {
+      0% {transform: scale(0.8) rotateX(90deg); opacity: 0;}
+      100% {transform: scale(1) rotateX(0); opacity: 1;}
+    }
+
+    h1 {
+      text-align: center;
+      color: #d63384;
+      font-size: 2.2em;
+    }
+
+    .bloque {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease;
+      margin-top: 20px;
+    }
+
+    .bloque.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* Decoración de corazones */
+    .corazones {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .corazon {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: url('https://cdn-icons-png.flaticon.com/512/833/833472.png') no-repeat center;
+      background-size: contain;
+      animation: flotar 6s infinite ease-in;
+      opacity: 0.6;
+    }
+
+    @keyframes flotar {
+      0% {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+    }
+
+    /* Sección final para las fotos */
+    .fotos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .fotos img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* Botón para empezar a revelar */
+    .boton {
+      display: block;
+      margin: 30px auto 0;
+      background-color: #ff5ea4;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .boton:hover {
+      background-color: #ff2d87;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contenedor de corazones flotantes decorativos -->
+  <div class="corazones">
+    <!-- Puedes duplicar más corazones si quieres más animación -->
+    <div class="corazon" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="corazon" style="left: 40%; animation-delay: 2s;"></div>
+    <div class="corazon" style="left: 70%; animation-delay: 4s;"></div>
+  </div>
+
+  <!-- Carta que se va desbloqueando -->
+  <div class="carta">
+    <h1>Para Ti ❤️</h1>
+
+    <!-- Bloques que se revelan en orden -->
+    <div class="bloque" id="bloque1">
+      <p>Hola... Esta no es una carta cualquiera. Es un pequeño viaje por palabras que quiero compartir contigo.</p>
+    </div>
+
+    <div class="bloque" id="bloque2">
+      <p>Cada momento contigo ha sido especial. Desde las risas, hasta los silencios. Todo tiene un valor inmenso.</p>
+    </div>
+
+    <div class="bloque" id="bloque3">
+      <p>Gracias por ser tú. Por estar. Por cada instante que construimos juntos/as. Esta carta es solo una pequeña muestra.</p>
+    </div>
+
+    <div class="bloque" id="bloque4">
+      <p>Y como una imagen vale más que mil palabras... aquí van algunas fotos  inolvidables. ❤️</p>
+
+      <!-- Galería de fotos al final -->
+      <div class="fotos">
+        <!-- Reemplaza estas imágenes por las tuyas -->
+        <img src="foto1.jpeg" alt="Eres muy linda">
+        <img src="foto2.jpeg" alt="Tienes algo que nadie mas tiene">
+        <img src="dana.jpeg" alt="Eres inigualable">
+      </div>
+    </div>
+
+    <!-- Botón para empezar a revelar -->
+    <button class="boton" onclick="revelarCarta()">Ver Carta</button>
+  </div>
+
+  <script>
+    // Lógica para revelar bloques de texto uno por uno
+    function revelarCarta() {
+      const bloques = document.querySelectorAll('.bloque');
+      let delay = 0;
+
+      bloques.forEach((bloque, index) => {
+        setTimeout(() => {
+          bloque.classList.add('visible');
+          // Ocultamos el botón al mostrar la última parte
+          if (index === bloques.length - 1) {
+            document.querySelector('.boton').style.display = 'none';
+          }
+        }, delay);
+        delay += 2000; // 2 segundos entre cada bloque
+      });
+    }
+
+    // Posicionamiento aleatorio de corazones
+    const corazones = document.querySelectorAll('.corazon');
+    corazones.forEach(c => {
+      c.style.left = Math.random() * 100 + '%';
+      c.style.animationDelay = Math.random() * 5 + 's';
+    });
+  </script>
+
+</body>
+</html>
